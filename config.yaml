@@ -1,0 +1,45 @@
+# Конфигурация DeepSeek Russian AI
+
+# Конфигурация модели
+vocab_size: 50257
+hidden_size: 4096
+num_hidden_layers: 32
+num_attention_heads: 32
+intermediate_size: 11008
+hidden_dropout_prob: 0.1
+attention_probs_dropout_prob: 0.1
+max_position_embeddings: 4096
+initializer_range: 0.02
+layer_norm_eps: 1e-5
+
+# Конфигурация обучения
+batch_size: 4
+max_length: 512
+train_split: 0.9
+learning_rate: 2e-5
+weight_decay: 0.01
+num_epochs: 3
+warmup_steps: 500
+
+# LoRA конфигурация
+use_lora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.1
+
+# Сохранение и логирование
+save_steps: 1000
+logging_steps: 100
+output_dir: "./trained-model"
+log_level: 20  # INFO
+log_file: "logs/deepseek.log"
+
+# API настройки
+api_host: "0.0.0.0"
+api_port: 8000
+
+# Дополнительные настройки
+enable_summarization: true
+enable_code_generation: true
+enable_sentiment_analysis: true
+memory_db_path: "conversation_memory.db"
